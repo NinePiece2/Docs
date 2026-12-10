@@ -75,6 +75,7 @@ export default async function Page(props: {
     notFound();
   }
   const doc = page.data;
+  const { toc } = await doc.load();
   const MDX = doc.body;
   const isChangelog = params.slug?.[0] === "changelog";
   const neighbours = isChangelog
@@ -182,9 +183,9 @@ export default async function Page(props: {
       </div>
       <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[90svh] w-(--sidebar-width) flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
         <div className="h-(--top-spacing) shrink-0"></div>
-        {doc.toc?.length ? (
+        {toc.length ? (
           <div className="no-scrollbar flex flex-col gap-8 overflow-y-auto px-8">
-            <DocsTableOfContents toc={doc.toc} />
+            <DocsTableOfContents toc={toc} />
           </div>
         ) : null}
         <div className="hidden flex-1 flex-col gap-6 px-6 xl:flex"></div>
