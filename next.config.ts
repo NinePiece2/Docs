@@ -14,8 +14,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  agentRules: false,
   experimental: {
     turbopackFileSystemCacheForDev: true,
+    agentUpgrade: false,
   },
   redirects() {
     return [
